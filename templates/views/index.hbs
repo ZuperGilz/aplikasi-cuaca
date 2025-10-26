@@ -4,24 +4,48 @@
 <body>
   {{>header}}
 
-  <section class="hero">
-    <div class="container">
-      <h1 class="title">🌤️ Selamat Datang di Aplikasi Cek Cuaca</h1>
-      <p class="subtitle">Temukan informasi cuaca terkini di kota mana pun secara instan.</p>
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 class="title">🌤️ Selamat Datang di Aplikasi Cek Cuaca</h1>
+          <p class="subtitle">Cari cuaca terkini, cepat dan akurat. Cukup masukkan nama kota.</p>
+          <form id="weather-form" class="search-bar" novalidate>
+            <input type="text" placeholder="Masukkan nama kota (mis. Padang, Jakarta)..." aria-label="Nama kota" required>
+            <button type="submit" class="btn btn-primary">Cari Cuaca</button>
+          </form>
+          <p class="hint">Tips: gunakan nama kota besar terdekat jika lokasi kecil tidak ditemukan.</p>
+        </div>
 
-      <form id="weather-form">
-        <input type="text" placeholder="Masukkan nama kota..." required>
-        <button type="submit">Cari Cuaca</button>
-      </form>
-
-      <div class="weather-result">
-        <p id="pesan-1"></p>
-        <p id="pesan-2"></p>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="blob"></div>
+          <div class="weather-illustration">⛅</div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <script src="/js/app.js"></script>
+    <section class="result-section">
+      <div class="container">
+        <!-- Kompatibel dengan app.js bawaan -->
+        <div class="visually-hidden">
+          <p id="pesan-1"></p>
+          <p id="pesan-2"></p>
+        </div>
+
+        <!-- Kartu hasil cuaca modern -->
+        <div id="weather-card" class="weather-card is-empty" role="status" aria-live="polite">
+          <div class="card-empty">Masukkan kota untuk melihat cuaca.</div>
+          <!--
+            Isi kartu ini silakan dirender oleh app.js kamu:
+            .weather-head: icon + lokasi + waktu
+            .weather-main: suhu utama
+            .weather-grid: detail (kondisi, kelembapan, angin, dll)
+          -->
+        </div>
+      </div>
+    </section>
+  </main>
+
   {{>footer}}
 </body>
 </html>

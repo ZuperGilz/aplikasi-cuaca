@@ -4,62 +4,47 @@
 <body>
   {{>header}}
 
-  <section class="faq-page">
-    <div class="container">
-      <h1>💡 Frequently Asked Questions</h1>
-      <p class="faq-intro">Temukan jawaban untuk pertanyaan yang sering diajukan tentang aplikasi Cek Cuaca.</p>
+  <main>
+    <section class="faq">
+      <div class="container">
+        <header class="section-head">
+          <h1>💡 Frequently Asked Questions</h1>
+          <p class="section-subtitle">Jawaban singkat untuk pertanyaan umum tentang Cek Cuaca.</p>
+        </header>
 
-      <div class="faq-container">
-        <div class="faq-item">
-          <button class="faq-question">🔍 Bagaimana cara menggunakan aplikasi ini?</button>
-          <div class="faq-answer">
-            <p>Ketik nama kota pada kolom pencarian di halaman utama, lalu tekan tombol "Cari Cuaca".
-               Aplikasi akan menampilkan kondisi cuaca terkini secara otomatis.</p>
-          </div>
-        </div>
+        <div class="accordion" id="faq">
+          <details class="accordion-item">
+            <summary class="accordion-title">🔍 Bagaimana cara menggunakan aplikasi ini?</summary>
+            <div class="accordion-content">
+              Ketik nama kota di halaman utama lalu tekan <b>Cari Cuaca</b>. Hasil tampil otomatis.
+            </div>
+          </details>
 
-        <div class="faq-item">
-          <button class="faq-question">🌦️ Dari mana data cuaca diperoleh?</button>
-          <div class="faq-answer">
-            <p>Data diambil dari layanan <strong>Open-Meteo API</strong> yang menyediakan informasi cuaca terbuka
-               dan bebas digunakan tanpa API key.</p>
-          </div>
-        </div>
+          <details class="accordion-item">
+            <summary class="accordion-title">🌦️ Dari mana data cuaca diperoleh?</summary>
+            <div class="accordion-content">
+              Data berasal dari <b>Open-Meteo API</b> (tanpa API key, open data).
+            </div>
+          </details>
 
-        <div class="faq-item">
-          <button class="faq-question">📱 Apakah aplikasi ini bisa diakses lewat HP?</button>
-          <div class="faq-answer">
-            <p>Tentu! Aplikasi ini responsif dan dapat diakses dengan mudah melalui perangkat mobile.</p>
-          </div>
-        </div>
+          <details class="accordion-item">
+            <summary class="accordion-title">📱 Apakah aplikasi ini bisa diakses lewat HP?</summary>
+            <div class="accordion-content">
+              Ya. Desain responsif dan ringan untuk perangkat mobile.
+            </div>
+          </details>
 
-        <div class="faq-item">
-          <button class="faq-question">🧭 Mengapa lokasi tidak ditemukan?</button>
-          <div class="faq-answer">
-            <p>Pastikan nama kota diketik dengan benar. Jika masih tidak ditemukan, coba gunakan nama kota besar terdekat
-               seperti "Padang", "Jakarta", atau "Medan".</p>
-          </div>
+          <details class="accordion-item">
+            <summary class="accordion-title">🧭 Mengapa lokasi tidak ditemukan?</summary>
+            <div class="accordion-content">
+              Pastikan ejaan benar. Coba kota besar terdekat seperti “Padang”, “Jakarta”, atau “Medan”.
+            </div>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   {{>footer}}
-
-  <script>
-    // Script interaktif FAQ
-    const questions = document.querySelectorAll(".faq-question");
-    questions.forEach(q => {
-      q.addEventListener("click", () => {
-        const answer = q.nextElementSibling;
-        q.classList.toggle("active");
-        if (answer.style.maxHeight) {
-          answer.style.maxHeight = null;
-        } else {
-          answer.style.maxHeight = answer.scrollHeight + "px";
-        }
-      });
-    });
-  </script>
 </body>
 </html>

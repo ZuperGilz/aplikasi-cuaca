@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+{{>head}}
+<body>
+  {{>header}}
+
+  <main>
+    <section class="news">
+      <div class="container">
+        <header class="section-head">
+          <h1>📰 {{judul}}</h1>
+        </header>
+
+        {{#if error}}
+          <p class="error">{{error}}</p>
+        {{else}}
+          {{#if berita.length}}
+            <div class="news-grid">
+              {{#each berita}}
+                {{#if this.image}}
+                  <article class="news-card">
+                    <a href="{{this.url}}" class="news-media" target="_blank" rel="noopener">
+                      <img src="{{this.image}}" alt="Gambar Berita">
+                    </a>
+                    <div class="news-body">
+                      <h3 class="news-title">
+                        <a href="{{this.url}}" target="_blank" rel="noopener">{{this.title}}</a>
+                      </h3>
+                      <p class="news-desc">{{this.description}}</p>
+                      <div class="news-meta">
+                        <span class="source">{{this.source}}</span>
+                        <a class="readmore" href="{{this.url}}" target="_blank" rel="noopener">Baca Selengkapnya</a>
+                      </div>
+                    </div>
+                  </article>
+                {{/if}}
+              {{/each}}
+            </div>
+          {{else}}
+            <div class="empty-state">
+              Belum ada berita untuk ditampilkan.
+            </div>
+          {{/if}}
+        {{/if}}
+      </div>
+    </section>
+  </main>
+
+  {{>footer}}
+</body>
+</html>
